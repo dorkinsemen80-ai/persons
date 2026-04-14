@@ -1,7 +1,7 @@
 package domain;
 
 /**
- * Класс данных о музыкантах
+ * Класс данных о музыкантах ы
  */
 public class Artist {
 

@@ -5,7 +5,7 @@ package domain;
  */
 public class Album {
 
-    // Идентификатор альбома пе
+    // Идентификатор альбома пеп
     private Long id;
 
     // Название альбома
