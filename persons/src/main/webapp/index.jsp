@@ -18,15 +18,13 @@
             <br><br><br>
             <div class="list-group text-center py-3 px-3">
                 <h2>Функции системы</h2>
-                <!-- Используем div вместо ul для нажимаемых кнопок -->
-                <div class="list-group list-group-flush">
-                    <a href="#" class="list-group-item list-group-item-action list-group-item-primary py-3">
-                        <strong>🎵 Музыканты</strong>
-                    </a>
-                    <a href="#" class="list-group-item list-group-item-action list-group-item-info py-3">
-                        <strong>💿 Альбомы</strong>
-                    </a>
-                </div>
+                <!-- Вместо старых ссылок -->
+<li class="list-group-item list-group-item-primary">
+    <a href="/persons/artist" class="text-decoration-none text-dark">🎵 Музыканты</a>
+</li>
+<li class="list-group-item list-group-item-info">
+    <a href="/persons/album" class="text-decoration-none text-dark">💿 Альбомы</a>
+</li>
             </div>
             <br><br>
         </div>
