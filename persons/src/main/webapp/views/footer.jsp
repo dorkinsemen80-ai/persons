@@ -14,6 +14,6 @@
         </div>
         <!-- Copyright-->
     </footer>
-    <!--/Footer пепе-->
+    <!--/Footer пеп-->
 </body>
 </html>

@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 //пепе
-
 @WebServlet("/PersonsServlet")
 public class PersonsServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;

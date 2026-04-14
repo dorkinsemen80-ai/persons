@@ -14,7 +14,7 @@ public class Artist {
     // Псевдоним
     private String pseudonym;
 
-    // Дата рождения пепе
+    // Дата рождения пеп
     private String birthDate;
 
     // Страна
