@@ -14,7 +14,7 @@
                 <img alt="Логотип" id="top-image" src="images/music.png" width="80" height="80">
             </a>
             
-            <!-- Заголовок по центру -->
+            <!-- Заголовок по центру пепе -->
             <h2 class="text-white position-absolute top-50 start-50 translate-middle mb-0" style="white-space: nowrap;">
                 Управление музыкантами и альбомами
             </h2>

@@ -31,7 +31,7 @@
             <br><br>
         </div>
         
-        <!-- Подключаем подвал -->
+        <!-- Подключаем подвал пепе -->
         <jsp:include page="/views/footer.jsp"/>
     </div>
     

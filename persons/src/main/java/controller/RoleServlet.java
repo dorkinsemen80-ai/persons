@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 /**
- * Servlet implementation class RoleServlet
+ * Servlet implementation class RoleServlet пепе
  */
 @WebServlet("/HelloRoleServlet")
 public class RoleServlet extends HttpServlet {
