@@ -9,7 +9,7 @@ import java.io.IOException;
 import dao.AlbumDbDAO;
 import domain.Album;
 import exception.DAOException;
-
+//лаба7
 @WebServlet("/editAlbum")
 public class EditAlbumServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;

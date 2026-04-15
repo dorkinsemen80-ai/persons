@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import dao.ArtistDbDAO;
 import exception.DAOException;
-
+//лаба7
 @WebServlet("/deleteArtist")
 public class DeleteArtistServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;

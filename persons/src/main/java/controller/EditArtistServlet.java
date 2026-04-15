@@ -12,7 +12,7 @@ import dao.AlbumDbDAO;
 import domain.Artist;
 import domain.Album;
 import exception.DAOException;
-
+//лаба7
 @WebServlet("/editArtist")
 public class EditArtistServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
