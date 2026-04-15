@@ -4,6 +4,7 @@ import domain.Album;
 import java.sql.*;
 import java.util.LinkedList;
 import java.util.List;
+import exception.DAOException;
 
 public class AlbumDbDAO implements RepositoryDAO<Album> {
     
@@ -23,14 +24,32 @@ public class AlbumDbDAO implements RepositoryDAO<Album> {
     public Long insert(Album album) throws DAOException {
         try (Connection con = getConnection();
              PreparedStatement pst = con.prepareStatement(INSERT, new String[]{"id"})) {
+            
             pst.setString(1, album.getTitle());
-            pst.setInt(2, album.getReleaseYear());
-            pst.setInt(3, album.getTrackCount());
+            
+            if (album.getReleaseYear() != null) {
+                pst.setInt(2, album.getReleaseYear());
+            } else {
+                pst.setNull(2, java.sql.Types.INTEGER);
+            }
+            
+            if (album.getTrackCount() != null) {
+                pst.setInt(3, album.getTrackCount());
+            } else {
+                pst.setNull(3, java.sql.Types.INTEGER);
+            }
+            
             pst.executeUpdate();
-            ResultSet gk = pst.getGeneratedKeys();
-            if (gk.next()) return gk.getLong("id");
-            return -1L;
-        } catch (Exception e) { throw new DAOException(e); }
+            
+            try (ResultSet gk = pst.getGeneratedKeys()) {
+                if (gk.next()) {
+                    return gk.getLong("id");
+                }
+                return -1L;
+            }
+        } catch (SQLException e) {
+            throw new DAOException(e);
+        }
     }
 
     @Override
@@ -65,6 +84,17 @@ public class AlbumDbDAO implements RepositoryDAO<Album> {
             rs.close(); pst.close();
         } catch (Exception e) { throw new DAOException(e); }
         return album;
+    }
+    /**
+     * Поиск альбома по ID в списке альбомов
+     */
+    public Album findById(Long id, List<Album> albums) {
+        for (Album album : albums) {
+            if (album.getId().equals(id)) {
+                return album;
+            }
+        }
+        return null;
     }
 
     @Override

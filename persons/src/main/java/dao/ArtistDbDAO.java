@@ -5,6 +5,7 @@ import domain.Album;
 import java.sql.*;
 import java.util.LinkedList;
 import java.util.List;
+import exception.DAOException;
 
 public class ArtistDbDAO implements RepositoryDAO<Artist> {
 
@@ -25,21 +26,31 @@ public class ArtistDbDAO implements RepositoryDAO<Artist> {
     public Long insert(Artist artist) throws DAOException {
         try (Connection con = getConnection();
              PreparedStatement pst = con.prepareStatement(INSERT, new String[]{"id"})) {
+            
             pst.setString(1, artist.getFullName());
             pst.setString(2, artist.getPseudonym());
             pst.setString(3, artist.getBirthDate());
             pst.setString(4, artist.getCountry());
-            // Если у артиста есть альбом, ставим его ID, иначе NULL
-            if (artist.getAlbum() != null) pst.setLong(5, artist.getAlbum().getId());
-            else pst.setNull(5, Types.BIGINT);
+            
+            // Для album_id
+            if (artist.getAlbum() != null) {
+                pst.setLong(5, artist.getAlbum().getId());
+            } else {
+                pst.setNull(5, java.sql.Types.BIGINT);
+            }
             
             pst.executeUpdate();
-            ResultSet gk = pst.getGeneratedKeys();
-            if (gk.next()) return gk.getLong("id");
-            return -1L;
-        } catch (Exception e) { throw new DAOException(e); }
+            
+            try (ResultSet gk = pst.getGeneratedKeys()) {
+                if (gk.next()) {
+                    return gk.getLong("id");
+                }
+                return -1L;
+            }
+        } catch (SQLException e) {
+            throw new DAOException(e);
+        }
     }
-
     @Override
     public void update(Artist artist) throws DAOException {
         try (Connection con = getConnection();

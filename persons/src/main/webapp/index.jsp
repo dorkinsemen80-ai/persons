@@ -20,10 +20,10 @@
                 <h2>Функции системы</h2>
                 <!-- Вместо старых ссылок -->
 <li class="list-group-item list-group-item-primary">
-    <a href="/persons/artist" class="text-decoration-none text-dark">🎵 Музыканты</a>
+    <a href="/persons/artists" class="text-decoration-none text-dark">🎵 Музыканты</a>
 </li>
 <li class="list-group-item list-group-item-info">
-    <a href="/persons/album" class="text-decoration-none text-dark">💿 Альбомы</a>
+    <a href="/persons/albums" class="text-decoration-none text-dark">💿 Альбомы</a>
 </li>
             </div>
             <br><br>
